@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cute Flow 💗</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #ffb3d9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+  }
+
+  /* 🌸 floating white flowers */
+  .flower {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: float 12s linear infinite;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(100vh) scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(-10vh) scale(1.2);
+      opacity: 1;
+    }
+  }
+
+  .card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 22px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 18px 35px rgba(0,0,0,0.15);
+    z-index: 2;
+  }
+
+  .emoji {
+    font-size: 50px;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 10px;
+  }
+
+  .question {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 15px;
+  }
+
+  button {
+    border: none;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 6px;
+    transition: transform 0.3s ease;
+  }
+
+  .pink {
+    background: #ff4d88;
+    color: white;
+  }
+
+  .grey {
+    background: #f1f1f1;
+    color: #333;
+  }
+
+  .popup {
+    font-size: 13px;
+    color: #ff4d88;
+    margin-top: 12px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 90px;
+    margin-top: 20px;
+  }
+
+  #no {
+    position: absolute;
+    right: 0;
+  }
+
+  /* 🎉 celebration dots */
+  .celebrate {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pop 1.6s ease-out forwards;
+  }
+
+  @keyframes pop {
+    from {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-220px) scale(0);
+      opacity: 0;
+    }
+  }
+
+  /* 💗 soft ending text */
+  .soft-text {
+    font-size: 13px;
+    color: #ff4d88;
+    font-style: italic;
+    opacity: 0.85;
+    margin-top: 8px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- floating flowers -->
+<script>
+  for (let i = 0; i < 18; i++) {
+    const f = document.createElement("div");
+    f.className = "flower";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.animationDuration = 8 + Math.random() * 8 + "s";
+    f.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(f);
+  }
+</script>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <div class="emoji">🙂🌸</div>
+  <h2>Just asking…</h2>
+
+  <div class="question" id="questionText">
+    Do you enjoy talking with me?
+  </div>
+
+  <button class="pink" onclick="answer(true)">Yes</button>
+  <button class="grey" onclick="answer(false)">No</button>
+
+  <div class="popup" id="popupMsg"></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="page2" style="display:none;">
+  <div class="emoji">🐱💗</div>
+  <h2>Sidd, will you be my Valentine?</h2>
+
+  <div class="buttons">
+    <button id="yes" class="pink" onclick="yesClicked()">Yes</button>
+    <button id="no" class="grey">No</button>
+  </div>
+
+  <div class="popup">click on yesssssss 😭💖</div>
+</div>
+
+<script>
+  /* PAGE 1 */
+  const questions = [
+    "Do you enjoy talking with me?",
+    "Do you feel comfortable around me?",
+    "Should I ask you something important next?"
+  ];
+  let qIndex = 0;
+
+  function answer(isYes) {
+    const popup = document.getElementById("popupMsg");
+    popup.innerText = isYes ? "yeyy i know 💁🏻‍♀️😋" : "umm i know 😡";
+
+    setTimeout(() => {
+      popup.innerText = "";
+      qIndex++;
+      if (qIndex < questions.length) {
+        questionText.innerText = questions[qIndex];
+      } else {
+        page1.style.display = "none";
+        page2.style.display = "block";
+      }
+    }, 900);
+  }
+
+  /* PAGE 2 */
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  let scale = 1;
+
+  noBtn.addEventListener("mouseover", () => {
+    scale += 0.15;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 80 - 40;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  /* FINAL CELEBRATION */
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        background:#ffd6e8;
+        font-family:Poppins,sans-serif;
+        text-align:center;">
+        <h1>💖 YAYYYY HAPPY VELENTINE'S 💖</h1>
+        <div class="soft-text">Don’t be shy…</div>
+        <div class="soft-text">sorry 😉</div>
+      </div>
+    `;
+
+    for (let i = 0; i < 500; i++) createConfetti();
+  }
+
+  function createConfetti() {
+    const d = document.createElement("div");
+    d.className = "celebrate";
+    d.style.left = Math.random() * window.innerWidth + "px";
+    d.style.bottom = "0px";
+    d.style.background =
+      ["#ff4d88", "#ff99c8", "#ffffff"][Math.floor(Math.random()*3)];
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1600);
+  }
+</script>
+
+</body>
+</html>
